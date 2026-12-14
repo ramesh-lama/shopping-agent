@@ -19,3 +19,40 @@ id,name,brand,category,description,price,rating,reviews,organic,in_stock
 18,"Bamboo Cutting Board Set",KitchenPro,kitchen,"Set of 3 bamboo cutting boards.",29.99,4.6,8900,0,1
 19,"Stainless Steel Honey Dipper Set",KitchenPro,kitchen,"Two stainless honey dippers with stand.",6.99,4.1,300,0,1
 20,"Organic Cotton Kitchen Towels 6-Pack",EcoHome,kitchen,"Absorbent organic cotton towels.",19.99,4.5,1450,1,1
+21,Organic Lavender Infused Honey 12oz,BeeWell,honey,Raw organic honey gently infused with lavender.,16.49,4.6,412,1,1
+22,Creamed Raw Honey Spread 16oz,Golden Hive,honey,"Spreadable whipped raw honey, smooth and thick.",13.25,4.7,1088,0,1
+23,Organic Hot Honey Chili Infused 10oz,Ember Bee,honey,Organic wildflower honey with a chili kick.,11.99,4.5,756,1,1
+24,Tupelo Honey 16oz,Southern Comb,honey,"Rare, buttery tupelo honey from Florida.",27.95,4.8,289,0,1
+25,Organic Honey Sticks 50-Pack,Meadow Farms,honey,Single-serve organic clover honey straws.,9.75,4.4,1320,1,1
+26,Organic Raw Sage Honey 16oz,Desert Bloom,honey,"Light, mild organic sage honey from California.",22.5,4.6,154,1,0
+27,Organic Quinoa Tri-Color 2lb,Grain Field,pantry,"Organic white, red and black quinoa blend.",10.49,4.6,2110,1,1
+28,Organic Coconut Oil Virgin 30oz,Island Press,pantry,Cold-pressed unrefined organic coconut oil.,15.99,4.7,5340,1,1
+29,Himalayan Pink Salt Fine 2lb,Salt & Stone,pantry,Fine-ground pink salt in a resealable bag.,7.49,4.6,3890,0,1
+30,Organic Chia Seeds 2lb,Seed Theory,pantry,"Organic black chia seeds, high in fiber.",12.99,4.7,4120,1,1
+31,Organic Basmati Rice 4lb,Grain Field,pantry,Aged organic white basmati rice.,11.79,4.5,1760,1,1
+32,Peanut Butter Crunchy 28oz,NutHouse,pantry,"Crunchy peanut butter, just peanuts and salt.",6.99,4.6,6420,0,1
+33,Organic Apple Cider Vinegar 32oz,Orchard Lane,pantry,"Raw, unfiltered organic ACV with the mother.",8.99,4.7,7210,1,1
+34,Organic Pure Vanilla Extract 4oz,Vanilla Coast,pantry,Organic Madagascar bourbon vanilla extract.,18.5,4.8,980,1,1
+35,Organic Pasta Sauce Marinara 25oz,Nonna's Table,pantry,Organic tomato marinara with basil and garlic.,7.25,4.4,1430,1,1
+36,Organic Chamomile Tea 40 Bags,Leaf & Co.,beverages,Caffeine-free organic chamomile flowers.,8.99,4.7,2240,1,1
+37,Organic Ceremonial Matcha 1oz,Kyoto Leaf,beverages,Stone-ground organic ceremonial-grade matcha.,26.0,4.6,840,1,1
+38,Dark Roast Ground Coffee 12oz,Mountain Brew,beverages,"Bold, smoky dark roast, ground for drip.",10.99,4.4,3150,0,1
+39,Organic Oat Milk Barista 6-Pack,Oat Valley,beverages,Shelf-stable organic oat milk that froths well.,21.49,4.5,1980,1,1
+40,Sparkling Mineral Water 24-Pack,Clearwell,beverages,"Naturally carbonated mineral water, 12oz cans.",14.99,4.6,2670,0,1
+41,Organic Kombucha Ginger Lemon 4-Pack,Living Brew,beverages,"Raw organic kombucha, lightly sparkling.",12.49,4.3,610,1,0
+42,Organic Dried Mango Slices 16oz,Sun Orchard,snacks,Unsweetened organic dried mango.,13.49,4.6,1540,1,1
+43,Sea Salt Almonds 16oz,NutHouse,snacks,Dry-roasted almonds with sea salt.,10.99,4.7,3010,0,1
+44,Organic Popcorn Kernels 4lb,Prairie Pop,snacks,Organic yellow popcorn kernels for stovetop or air poppers.,9.49,4.7,2280,1,1
+45,Organic Rice Cakes Lightly Salted 6-Pack,Grain Field,snacks,Crunchy organic brown rice cakes.,16.99,4.4,520,1,1
+46,Honey Roasted Cashews 14oz,NutHouse,snacks,Whole cashews roasted with a honey glaze.,12.75,4.6,1890,0,1
+47,Organic Granola Honey Almond 12oz,Hike Snacks,snacks,Organic oat clusters with honey and almonds.,6.49,4.5,2045,1,1
+48,Glass Food Storage Containers 10-Pack,KitchenPro,kitchen,Oven-safe glass containers with snap lids.,34.99,4.7,11200,0,1
+49,Cast Iron Skillet 10-inch,Forge & Hearth,kitchen,Pre-seasoned cast iron skillet.,24.99,4.8,15400,0,1
+50,Beeswax Food Wraps 3-Pack,EcoHome,kitchen,Reusable organic cotton wraps coated in beeswax.,17.99,4.4,2650,1,1
+51,Stainless Steel French Press 34oz,Chill Bean,kitchen,Double-wall insulated French press.,32.5,4.6,4380,0,1
+52,Silicone Spatula Set of 4,KitchenPro,kitchen,Heat-resistant one-piece silicone spatulas.,12.99,4.7,7820,0,1
+53,Organic Raw Shea Butter 16oz,Pure Earth,personal care,Unrefined organic shea butter for skin and hair.,14.99,4.6,3310,1,1
+54,Beeswax Lip Balm 4-Pack,BeeWell,personal care,"Organic beeswax lip balm in honey, mint, vanilla and plain.",7.99,4.7,2140,1,1
+55,Manuka Honey Face Mask 3.4oz,Kiwi Gold,personal care,Hydrating clay mask with manuka honey.,24.0,4.3,460,0,1
+56,Organic Castile Soap Unscented 32oz,Pure Earth,personal care,Organic liquid castile soap for body and home.,16.49,4.7,5870,1,1
+57,Bamboo Toothbrushes 8-Pack,EcoHome,personal care,"Compostable bamboo toothbrushes, soft bristles.",9.99,4.5,3920,0,1
