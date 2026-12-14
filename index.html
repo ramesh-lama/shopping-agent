@@ -4,40 +4,353 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Shopping Agent</title>
-  <script>
-    // Set this to the Streamlit app URL once it is deployed; visitors are then forwarded there.
-    var APP_URL = "";
-    if (APP_URL) { window.location.replace(APP_URL); }
-  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
   <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f6f7f9; color: #1d1f23; padding: 24px;
-    }
-    main { max-width: 460px; text-align: center; }
-    .icon { font-size: 56px; line-height: 1; }
-    h1 { font-size: 28px; margin: 16px 0 8px; }
-    p { margin: 0 0 12px; line-height: 1.5; color: #555b66; }
-    .badge {
-      display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
-      background: #e8eefc; color: #2b4fb8; font-size: 14px; font-weight: 600;
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9; --panel: #ffffff; --text: #1d1f23; --muted: #626875; --border: #e1e4ea;
+      --accent: #2f5bd3; --accent-text: #ffffff; --user: #e8eefc; --chip: #eef1f6; --danger: #b42318;
+      --code: #f1f3f7;
     }
     @media (prefers-color-scheme: dark) {
-      body { background: #15171b; color: #eceef2; }
-      p { color: #a4aab5; }
-      .badge { background: #22304f; color: #a9c1ff; }
+      :root {
+        --bg: #131519; --panel: #1b1e24; --text: #eceef2; --muted: #9aa1ad; --border: #2c3039;
+        --accent: #6f93ff; --accent-text: #0d1426; --user: #22304f; --chip: #252a33; --danger: #ff8a80;
+        --code: #252a33;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    button, input { font: inherit; color: inherit; }
+    button {
+      cursor: pointer; border: 1px solid var(--border); background: var(--panel);
+      border-radius: 8px; padding: 7px 12px;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+    button.link { border: none; background: none; padding: 0; color: var(--accent); }
+    button:disabled { opacity: .5; cursor: default; }
+    a { color: var(--accent); }
+
+    .layout { display: grid; grid-template-columns: 1fr 320px; height: 100vh; }
+    .chat { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+    header { padding: 14px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    header h1 { font-size: 18px; margin: 0; }
+    header .model { color: var(--muted); font-size: 13px; }
+    header .spacer { flex: 1; }
+
+    #messages { flex: 1; overflow-y: auto; padding: 24px; }
+    .inner { max-width: 760px; margin: 0 auto; }
+    .msg { margin: 0 0 16px; display: flex; }
+    .msg.user { justify-content: flex-end; }
+    .bubble { max-width: 100%; padding: 10px 14px; border-radius: 12px; overflow-x: auto; }
+    .msg.user .bubble { background: var(--user); max-width: 80%; white-space: pre-wrap; }
+    .msg.assistant .bubble { background: var(--panel); border: 1px solid var(--border); }
+    .msg.error .bubble { border: 1px solid var(--danger); color: var(--danger); background: var(--panel); }
+    .bubble p { margin: 0 0 8px; } .bubble p:last-child { margin-bottom: 0; }
+    .bubble ul, .bubble ol { margin: 4px 0 8px; padding-left: 22px; }
+    .bubble table { border-collapse: collapse; margin: 6px 0 10px; font-size: 14px; }
+    .bubble th, .bubble td { border: 1px solid var(--border); padding: 5px 9px; text-align: left; }
+    .bubble th { background: var(--chip); }
+    .bubble code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .bubble pre { background: var(--code); padding: 10px; border-radius: 8px; overflow-x: auto; }
+    .bubble pre code { padding: 0; background: none; }
+    .bubble h1, .bubble h2, .bubble h3, .bubble h4 { font-size: 15px; margin: 8px 0 6px; }
+    details.tools { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    details.tools summary { cursor: pointer; }
+    details.tools pre { white-space: pre-wrap; margin: 6px 0 0; font-size: 12px; }
+
+    .welcome { text-align: center; color: var(--muted); padding: 40px 0 10px; }
+    .welcome .icon { font-size: 44px; }
+    .welcome h2 { color: var(--text); margin: 8px 0 6px; font-size: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .chips button { background: var(--chip); border-color: transparent; border-radius: 999px; font-size: 14px; }
+
+    .typing { color: var(--muted); font-style: italic; }
+    form.composer { border-top: 1px solid var(--border); padding: 14px 24px; }
+    form.composer .inner { display: flex; gap: 8px; }
+    form.composer input {
+      flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel);
+    }
+    form.composer input:focus, .keybox input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+    aside { border-left: 1px solid var(--border); background: var(--panel); padding: 18px; overflow-y: auto; height: 100vh; }
+    aside h2 { font-size: 15px; margin: 0 0 10px; }
+    aside .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .order { border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; }
+    .order strong { font-size: 14px; }
+    .order .meta { color: var(--muted); }
+    .empty { color: var(--muted); font-size: 14px; }
+    aside .note { color: var(--muted); font-size: 12px; margin-top: 18px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(10, 12, 16, .55); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 10;
+    }
+    .overlay.open { display: flex; }
+    .keybox { background: var(--panel); border-radius: 14px; padding: 24px; max-width: 440px; width: 100%; border: 1px solid var(--border); }
+    .keybox h2 { margin: 0 0 6px; font-size: 20px; }
+    .keybox p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .keybox input[type=password] {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); margin-bottom: 10px;
+    }
+    .keybox label { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 16px; }
+    .keybox .actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .keybox .err { color: var(--danger); font-size: 14px; min-height: 1.2em; margin-bottom: 8px; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; height: auto; }
+      .chat { height: 100dvh; }
+      aside { height: auto; border-left: none; border-top: 1px solid var(--border); }
+      #messages, form.composer, header { padding-left: 14px; padding-right: 14px; }
+      header .model { display: none; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="icon" aria-hidden="true">🛒</div>
-    <h1>AI Shopping Agent</h1>
-    <p>Chat with an assistant that finds products by price, rating and more, and places orders for you.</p>
-    <span class="badge">Coming soon</span>
-  </main>
+  <div class="layout">
+    <section class="chat">
+      <header>
+        <h1>🛒 AI Shopping Agent</h1>
+        <span class="model">GPT-OSS-120B on Groq · runs in your browser</span>
+        <span class="spacer"></span>
+        <button id="newChat" type="button">New chat</button>
+      </header>
+      <div id="messages" aria-live="polite"><div class="inner" id="thread"></div></div>
+      <form class="composer" id="composer">
+        <div class="inner">
+          <input id="input" autocomplete="off" placeholder="What are you shopping for?" aria-label="Message">
+          <button class="primary" id="send" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside>
+      <h2>🧾 Your orders</h2>
+      <div class="row">
+        <button id="download" type="button">Download orders.csv</button>
+        <button id="clearOrders" type="button">Clear</button>
+      </div>
+      <div id="orders"></div>
+      <div class="note">
+        Orders are saved only in this browser. Your Groq key is sent only to Groq.
+        <br><button class="link" id="changeKey" type="button">Change API key</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="keyOverlay" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+    <form class="keybox" id="keyForm">
+      <h2 id="keyTitle">Enter your Groq API key</h2>
+      <p>This agent runs entirely in your browser and talks to Groq directly. Get a free key at
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
+      <input type="password" id="keyInput" placeholder="gsk_..." autocomplete="off" required>
+      <label><input type="checkbox" id="remember"> Remember on this device</label>
+      <div class="err" id="keyErr"></div>
+      <div class="actions">
+        <button type="button" id="keyCancel">Cancel</button>
+        <button type="submit" class="primary">Save key</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { loadCatalog, createStore, runTurn, toCSV, ORDER_FIELDS, GroqError } from "./agent.js";
+
+    const $ = (id) => document.getElementById(id);
+    const KEY = "shopAgent.groqKey", ORDERS = "shopAgent.orders";
+    const EXAMPLES = [
+      "Find me organic honey under $20 with 4.5+ rating",
+      "What categories do you have?",
+      "Best rated coffee or tea?",
+    ];
+
+    // ---------- storage ----------
+    const orderStore = {
+      list() { try { return JSON.parse(localStorage.getItem(ORDERS)) || []; } catch { return []; } },
+      save(orders) { localStorage.setItem(ORDERS, JSON.stringify(orders)); },
+    };
+    const getKey = () => sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || "";
+    function setKey(key, remember) {
+      localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+      (remember ? localStorage : sessionStorage).setItem(KEY, key);
+    }
+
+    // ---------- markdown (escape first, then a small safe subset) ----------
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function inline(s) {
+      return esc(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+    function markdown(src) {
+      const lines = src.replace(/\r/g, "").split("\n");
+      let html = "", i = 0;
+      const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      while (i < lines.length) {
+        const line = lines[i];
+        if (/^```/.test(line)) {
+          const buf = []; i++;
+          while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+          i++; html += `<pre><code>${esc(buf.join("\n"))}</code></pre>`; continue;
+        }
+        if (/^\s*\|.*\|\s*$/.test(line) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] || "")) {
+          const head = cells(line); i += 2;
+          let t = "<table><thead><tr>" + head.map((h) => `<th>${inline(h)}</th>`).join("") + "</tr></thead><tbody>";
+          while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]))
+            t += "<tr>" + cells(lines[i++]).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>";
+          html += t + "</tbody></table>"; continue;
+        }
+        const h = line.match(/^(#{1,4})\s+(.*)/);
+        if (h) { html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+        if (/^\s*([-*•]|\d+[.)])\s+/.test(line)) {
+          const ordered = /^\s*\d/.test(line), tag = ordered ? "ol" : "ul"; let l = `<${tag}>`;
+          while (i < lines.length && /^\s*([-*•]|\d+[.)])\s+/.test(lines[i]))
+            l += `<li>${inline(lines[i++].replace(/^\s*([-*•]|\d+[.)])\s+/, ""))}</li>`;
+          html += l + `</${tag}>`; continue;
+        }
+        if (!line.trim()) { i++; continue; }
+        const para = [];
+        while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|\s*\||\s*([-*•]|\d+[.)])\s)/.test(lines[i]))
+          para.push(inline(lines[i++]));
+        if (!para.length) para.push(inline(lines[i++]));
+        html += `<p>${para.join("<br>")}</p>`;
+      }
+      return html;
+    }
+
+    // ---------- UI ----------
+    const thread = $("thread"), scroller = $("messages"), input = $("input"), send = $("send");
+    let store = null, history = [], busy = false;
+
+    function addMsg(role, content, toolCalls = []) {
+      const wrap = document.createElement("div");
+      wrap.className = `msg ${role}`;
+      const b = document.createElement("div");
+      b.className = "bubble";
+      if (role === "user") b.textContent = content;
+      else if (role === "error") b.textContent = content;
+      else b.innerHTML = markdown(content);
+      if (toolCalls.length) {
+        const d = document.createElement("details");
+        d.className = "tools";
+        d.innerHTML = `<summary>🔧 ${toolCalls.length} tool call${toolCalls.length > 1 ? "s" : ""}</summary>`;
+        const pre = document.createElement("pre");
+        pre.textContent = toolCalls.map((c) => `${c.name}(${JSON.stringify(c.args)})`).join("\n");
+        d.appendChild(pre); b.appendChild(d);
+      }
+      wrap.appendChild(b); thread.appendChild(wrap);
+      scroller.scrollTop = scroller.scrollHeight;
+      return wrap;
+    }
+
+    function showWelcome() {
+      thread.innerHTML = `<div class="welcome"><div class="icon">🛒</div><h2>What are you shopping for?</h2>
+        <div>Search by price, rating or organic, then order in the chat.</div><div class="chips"></div></div>`;
+      const chips = thread.querySelector(".chips");
+      for (const ex of EXAMPLES) {
+        const c = document.createElement("button");
+        c.type = "button"; c.textContent = ex;
+        c.onclick = () => ask(ex);
+        chips.appendChild(c);
+      }
+    }
+
+    function renderOrders() {
+      const box = $("orders"), orders = store ? store.listOrders() : [];
+      $("download").disabled = $("clearOrders").disabled = !orders.length;
+      if (!orders.length) { box.innerHTML = `<div class="empty">No orders yet.</div>`; return; }
+      box.innerHTML = "";
+      for (const o of orders.slice(0, 20)) {
+        const d = document.createElement("div");
+        d.className = "order";
+        d.innerHTML = `<strong>#${o.id}</strong> · $${Number(o.total_price).toFixed(2)}<br>
+          ${esc(`${o.quantity} × ${o.product_name}`)}<div class="meta">${esc(`${o.customer_name} · ${o.created_at}`)}</div>`;
+        box.appendChild(d);
+      }
+    }
+
+    function setBusy(b) { busy = b; send.disabled = b; input.disabled = b; if (!b) input.focus(); }
+
+    async function ask(text) {
+      text = text.trim();
+      if (!text || busy) return;
+      if (!store) { addMsg("error", "The product catalog didn't load. Reload the page and try again."); return; }
+      const key = getKey();
+      if (!key) { openKey(); return; }
+      if (thread.querySelector(".welcome")) thread.innerHTML = "";
+      addMsg("user", text); input.value = "";
+      setBusy(true);
+      const typing = addMsg("assistant", "");
+      typing.querySelector(".bubble").innerHTML = `<span class="typing">Thinking…</span>`;
+      const before = history.length;
+      try {
+        const { reply, toolCalls } = await runTurn({ apiKey: key, store, history, userText: text });
+        typing.remove();
+        addMsg("assistant", reply, toolCalls);
+        if (toolCalls.some((c) => c.name === "place_order")) renderOrders();
+      } catch (e) {
+        typing.remove();
+        history.length = before; // drop the failed turn so it can be retried cleanly
+        addMsg("error", "⚠️ " + (e.message || "Something went wrong."));
+        if (e instanceof GroqError && e.status === 401) openKey("That key was rejected. Please enter a valid Groq API key.");
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // ---------- key dialog ----------
+    function openKey(err = "") {
+      $("keyErr").textContent = err;
+      $("keyInput").value = getKey();
+      $("remember").checked = !!localStorage.getItem(KEY);
+      $("keyCancel").hidden = !getKey();
+      $("keyOverlay").classList.add("open");
+      $("keyInput").focus();
+    }
+    $("keyForm").onsubmit = (e) => {
+      e.preventDefault();
+      const k = $("keyInput").value.trim();
+      if (!k) return;
+      setKey(k, $("remember").checked);
+      $("keyOverlay").classList.remove("open");
+      input.focus();
+    };
+    $("keyCancel").onclick = () => $("keyOverlay").classList.remove("open");
+    $("changeKey").onclick = () => openKey();
+
+    // ---------- other controls ----------
+    $("composer").onsubmit = (e) => { e.preventDefault(); ask(input.value); };
+    $("newChat").onclick = () => { if (!busy) { history = []; showWelcome(); input.focus(); } };
+    $("clearOrders").onclick = () => {
+      if (confirm("Delete all orders saved in this browser?")) { orderStore.save([]); renderOrders(); }
+    };
+    $("download").onclick = () => {
+      const csv = toCSV(orderStore.list(), ORDER_FIELDS);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "orders.csv"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+
+    // ---------- start ----------
+    showWelcome();
+    renderOrders();
+    try {
+      const res = await fetch("products.csv", { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      store = createStore(loadCatalog(await res.text()), orderStore);
+      renderOrders();
+    } catch (e) {
+      addMsg("error", `⚠️ Couldn't load the product catalog (${e.message}).`);
+    }
+    if (!getKey()) openKey(); else input.focus();
+  </script>
 </body>
 </html>

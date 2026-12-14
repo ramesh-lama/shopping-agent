@@ -1,0 +1,21 @@
+id,name,brand,category,description,price,rating,reviews,organic,in_stock
+1,"Raw Organic Wildflower Honey 16oz",BeeWell,honey,"Unfiltered raw wildflower honey, USDA organic.",12.99,4.7,2310,1,1
+2,"Organic Manuka Honey MGO 263+ 8.8oz","Kiwi Gold",honey,"New Zealand manuka honey, certified organic.",34.5,4.6,980,1,1
+3,"Organic Clover Honey Squeeze Bottle 12oz","Meadow Farms",honey,"Mild organic clover honey in a squeeze bottle.",8.49,4.4,1543,1,1
+4,"Organic Raw Acacia Honey 17.6oz","Golden Hive",honey,"Light, delicate organic acacia honey.",18.75,4.8,642,1,1
+5,"Organic Buckwheat Honey 16oz","Dark Comb Co.",honey,"Robust, dark organic buckwheat honey.",15.25,4.5,411,1,0
+6,"Pure Clover Honey 32oz","Sweet Valley",honey,"Classic clover honey, family size.",11.99,4.6,5120,0,1
+7,"Organic Orange Blossom Honey 12oz","Citrus Bee",honey,"Floral organic honey from orange groves.",21.0,4.7,233,1,1
+8,"Organic Raw Honeycomb 10oz",BeeWell,honey,"Whole organic honeycomb, straight from the hive.",19.49,4.3,318,1,1
+9,"Organic Extra Virgin Olive Oil 1L",Olivia,pantry,"Cold-pressed organic olive oil from Spain.",16.99,4.6,3022,1,1
+10,"Organic Pure Maple Syrup Grade A 12oz","Vermont Sap",pantry,"Dark, robust organic maple syrup.",14.95,4.8,1876,1,1
+11,"Organic Rolled Oats 42oz","Grain Field",pantry,"Old-fashioned organic rolled oats.",7.99,4.7,4410,1,1
+12,"Almond Butter Creamy 16oz",NutHouse,pantry,"Creamy roasted almond butter, no added sugar.",9.99,4.5,2780,0,1
+13,"Organic Green Tea 100 Bags","Leaf & Co.",beverages,"Organic Japanese sencha green tea bags.",12.49,4.6,1590,1,1
+14,"Organic Medium Roast Coffee Beans 2lb","Mountain Brew",beverages,"Fair-trade organic whole bean coffee.",24.99,4.5,6110,1,1
+15,"Cold Brew Coffee Concentrate 32oz","Chill Bean",beverages,"Ready-to-mix cold brew concentrate.",13.99,4.2,870,0,1
+16,"Organic Dark Chocolate 85% 3-Pack","Cacao Pure",snacks,"Organic, fair-trade 85% cacao bars.",11.25,4.7,1204,1,1
+17,"Organic Trail Mix 24oz","Hike Snacks",snacks,"Organic nuts, seeds and dried fruit.",15.99,4.4,690,1,1
+18,"Bamboo Cutting Board Set",KitchenPro,kitchen,"Set of 3 bamboo cutting boards.",29.99,4.6,8900,0,1
+19,"Stainless Steel Honey Dipper Set",KitchenPro,kitchen,"Two stainless honey dippers with stand.",6.99,4.1,300,0,1
+20,"Organic Cotton Kitchen Towels 6-Pack",EcoHome,kitchen,"Absorbent organic cotton towels.",19.99,4.5,1450,1,1
